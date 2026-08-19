@@ -1,0 +1,24 @@
+services:
+  db:
+    image: mariadb:10.5
+    container_name: processmaker_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: cotecnova
+      MYSQL_DATABASE: pmdb
+      MYSQL_USER: pmuser
+      MYSQL_PASSWORD: cotecnova
+    volumes:
+      - db_data:/var/lib/mysql
+
+  app:
+    build: .
+    container_name: processmaker_app
+    restart: always
+    ports:
+      - "8050:80"
+    depends_on:
+      - db
+
+volumes:
+  db_data:
