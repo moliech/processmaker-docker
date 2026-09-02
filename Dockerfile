@@ -24,6 +24,8 @@ RUN apt-get update && apt-get install -y \
     curl \
     mariadb-client \
     cron \
+    supervisor \
+    nano \
     && rm -rf /var/lib/apt/lists/*
 
 # Configure php.ini
