@@ -122,6 +122,37 @@ Para evitar que los casos se queden en estado **Draft** al derivar tareas:
 
 ---
 
+## 📧 Configuración del Servidor de Correo (SMTP / Gmail)
+
+Para notificar a los usuarios por correo (asignación de tareas, mensajes, etc.):
+
+1. **Generar contraseña de aplicación en Google:**
+   - Habilita la *Autenticación en 2 Pasos (2FA)* en tu cuenta de Gmail.
+   - Ve a [Seguridad de tu Cuenta de Google](https://myaccount.google.com/security) y busca **Contraseñas de aplicación**.
+   - Genera una clave para ProcessMaker y copia el código de 16 caracteres.
+
+2. **Configurar en ProcessMaker:**
+   - En el panel web, ve a **Admin** ➔ **Settings** ➔ **Email Servers**.
+   - Diligenciar:
+     - **Email Engine:** `SMTP (PHPMailer)`
+     - **Server:** `smtp.gmail.com`
+     - **Port:** `587`
+     - **Require authentication:** ☑️ *(Marcar)*
+     - **Sender Account:** `tu_correo@gmail.com`
+     - **Password:** *(Tu contraseña de aplicación de 16 caracteres)*
+     - **Sender Email:** `tu_correo@gmail.com`
+     - **Sender Name:** `Notificaciones ProcessMaker`
+     - **Use Secure Connection:** `TLS`
+
+3. **Ajustar frecuencia de envío (Task Scheduler):**
+   - Ve a **Admin** ➔ **Task Scheduler** ➔ **Emails and notifications**.
+   - En **Case emails**, edita ⚙️ y cambia la periodicidad a **Every minute** (Cada minuto).
+
+4. **Monitoreo de logs:**
+   - Revisa el estado de envío en **Admin** ➔ **Logs** ➔ **Emails**.
+
+---
+
 ## 📄 Licencia y Créditos
 - ProcessMaker es una marca registrada de ProcessMaker Inc.
 - Configuración para Debian 11 y Docker mantenida por [@moliech](https://github.com/moliech).
