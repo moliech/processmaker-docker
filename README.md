@@ -98,10 +98,10 @@ Para evitar que los casos se queden en estado **Draft** al derivar tareas:
    ```bash
    docker exec -it processmaker_app bash
    ```
-2. Instalar e iniciar Supervisor:
+2. Instalar e iniciar Supervisor (en Docker se usa `service` en lugar de `systemctl`):
    ```bash
    apt update && apt -y install supervisor
-   systemctl enable supervisor && systemctl start supervisor
+   service supervisor start
    ```
 3. Crear archivo `/etc/supervisor/conf.d/laravel-worker-workflow.conf`:
    ```ini
