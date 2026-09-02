@@ -75,14 +75,50 @@ Al ingresar por primera vez a `http://localhost:8050`, sigue el asistente con lo
   ```bash
   docker compose stop
   ```
+* **Acceder a la terminal del servidor Debian (App)**:
+  ```bash
+  docker exec -it processmaker_app bash
+  ```
 * **Ver logs de los contenedores**:
   ```bash
   docker compose logs -f
   ```
-* **Destruir y reiniciar contenedores manteniendo los datos**:
+* **Destruir contenedores manteniendo los datos**:
   ```bash
   docker compose down
   ```
+
+---
+
+## ⚡ Configuración del Worker (Supervisor)
+
+Para evitar que los casos se queden en estado **Draft** al derivar tareas:
+
+1. Ingresar al contenedor:
+   ```bash
+   docker exec -it processmaker_app bash
+   ```
+2. Instalar e iniciar Supervisor:
+   ```bash
+   apt update && apt -y install supervisor
+   systemctl enable supervisor && systemctl start supervisor
+   ```
+3. Crear archivo `/etc/supervisor/conf.d/laravel-worker-workflow.conf`:
+   ```ini
+   [program:laravel-worker-workflow]
+   user=www-data
+   directory=/opt/processmaker/
+   command=/opt/processmaker/processmaker artisan queue:work --workspace=workflow
+   stdout_logfile=/opt/processmaker/shared/log/worker-workflow.log
+   autostart=true
+   autorestart=true
+   ```
+4. Crear log y aplicar cambios:
+   ```bash
+   touch /opt/processmaker/shared/log/worker-workflow.log
+   chown www-data:www-data /opt/processmaker/shared/log/worker-workflow.log
+   supervisorctl reread && supervisorctl update && supervisorctl status
+   ```
 
 ---
 
